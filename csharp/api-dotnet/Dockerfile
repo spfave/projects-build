@@ -15,8 +15,10 @@ RUN dotnet publish "api-dotnet.csproj" -c $configuration -o /app/publish /p:UseA
 # Runtime
 FROM mcr.microsoft.com/dotnet/aspnet:11.0  AS final
 WORKDIR /app
+
 EXPOSE 5004
 ENV ASPNETCORE_URLS=http://+:5004
 COPY --from=publish /app/publish .
+RUN mkdir -p /data && chown app /data
 USER app
 ENTRYPOINT ["dotnet", "api-dotnet.dll"]

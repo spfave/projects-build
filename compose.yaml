@@ -1,0 +1,21 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  api-dotnet:
+    image: api-dotnet
+    container_name: api-dotnet
+    build:
+      context: .
+      dockerfile: csharp/api-dotnet/Dockerfile
+    env_file:
+      - .env.local
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__DB_FILE_NAME: Data Source=/data/db-sqlite-projectsbuild.db
+    ports:
+      - 7004:5004
+    volumes:
+      - sqlite-data:/data
+
+volumes:
+  sqlite-data:

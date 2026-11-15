@@ -24,7 +24,10 @@ docker build -f csharp/api-dotnet/Dockerfile --build-arg configuration=Debug -t 
 
 # run container
 # docker run --rm --name <container-name> -p <access-port>:<container-port> [ENV VARs: -e ASPNETCORE_ENVIRONMENT=Development] <image-name>:<image-tag>
-docker run --name c-api-dotnet-nodb -p 5005:5004 -e ASPNETCORE_ENVIRONMENT=Development api-dotnet:debug
+docker run --name c-api-dotnet -p 7004:5004 -e ASPNETCORE_ENVIRONMENT=Development api-dotnet:debug
+
+# with compose.yaml
+docker compose --env-file .env.local up -d
 ```
 
 
