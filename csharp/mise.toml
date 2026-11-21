@@ -1,3 +1,17 @@
+# TASKS: Container
+[tasks.containerBuild]
+description = "Build the .net api container image"
+run = "docker build -f api-dotnet/Dockerfile --build-arg configuration=Debug -t api-dotnet:debug ../."
+
+[tasks.containerRun]
+description = "Run the .net api container with a bind mount for data persistence"
+run = "docker run --rm --name api-dotnet -p 8004:5004 -v ../data:/data --env-file ../.env.local api-dotnet:debug"
+# Note: The bind mount path is set to the workspace path for Codespaces. If running locally, may need to change the 
+# path to local data folder. Result of using docker-outside-of-docker. the Docker daemon is running outside of the
+# devcontainer and looks for paths on its own host.
+# run = "docker run --rm --name api-dotnet -p 8004:5004 -v /var/lib/docker/codespacemount/workspace/projects-build/data:/data --env-file ../.env.local api-dotnet:debug"
+
+
 # TASKS: Migrations
 [tasks.databaseUpdate]
 description = "Update database"

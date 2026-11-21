@@ -1,5 +1,10 @@
+# syntax=docker/dockerfile:1
+ARG DOTNET_SDK=mcr.microsoft.com/dotnet/sdk:11.0
+ARG ASPNET_RUNTIME=mcr.microsoft.com/dotnet/aspnet:11.0
+
+
 # Build/Publish
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0 AS publish
+FROM --platform=$BUILDPLATFORM $DOTNET_SDK AS publish
 ARG configuration=Release
 WORKDIR /src
 
@@ -13,7 +18,7 @@ RUN dotnet publish "api-dotnet.csproj" -c $configuration -o /app/publish /p:UseA
 
 
 # Runtime
-FROM mcr.microsoft.com/dotnet/aspnet:11.0  AS final
+FROM $ASPNET_RUNTIME AS final
 WORKDIR /app
 
 EXPOSE 5004

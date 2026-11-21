@@ -1,21 +1,51 @@
-# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+# Note: read in .env.local for env variable interpolation - `docker compose --env-file .env.local up`
+name: projects-build
 
 services:
+  # Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
   api-dotnet:
-    image: api-dotnet
+    image: projects-build/api-dotnet:${TAG:-local}
     container_name: api-dotnet
     build:
       context: .
       dockerfile: csharp/api-dotnet/Dockerfile
+      args:
+        - configuration=Debug
     env_file:
       - .env.local
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
-      ConnectionStrings__DB_FILE_NAME: Data Source=/data/db-sqlite-projectsbuild.db
+      # ConnectionStrings__DB_FILE_NAME: from .env.local
     ports:
-      - 7004:5004
+      - 8004:5004
     volumes:
-      - sqlite-data:/data
+      - data-sqlite:/data # named volume
+    healthcheck:
+      # Note: curl/wget is not available in the runtime image, so bash is used open a tcp connection 
+      # to the API and send a HTTP request to check the health endpoint.
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/5004 && printf 'GET /api/health-check HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && IFS= read -r status <&3 && [[ "$$status" == *' 200 '* ]]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  sqlite-web:
+    image: coleifer/sqlite-web:latest
+    container_name: sqlite-web
+    environment:
+      SQLITE_DATABASE: $DB_FILE_NAME
+    ports:
+      - 9004:8080
+    volumes:
+      - data-sqlite:/data
+    depends_on:
+      api-dotnet:
+        condition: service_healthy
 
 volumes:
-  sqlite-data:
+  data-sqlite:

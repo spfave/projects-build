@@ -23,8 +23,8 @@ http://localhost:5004/openapi/projects-build.json
 docker build -f csharp/api-dotnet/Dockerfile --build-arg configuration=Debug -t api-dotnet:debug .
 
 # run container
-# docker run --rm --name <container-name> -p <access-port>:<container-port> [ENV VARs: -e ASPNETCORE_ENVIRONMENT=Development] <image-name>:<image-tag>
-docker run --name c-api-dotnet -p 7004:5004 -e ASPNETCORE_ENVIRONMENT=Development api-dotnet:debug
+# docker run --rm --name <container-name> -p <host-port>:<container-port> [ENV VARs: -e ASPNETCORE_ENVIRONMENT=Development] <image-name>:<image-tag>
+docker run --name c-api-dotnet -p 8004:5004 -e ASPNETCORE_ENVIRONMENT=Development api-dotnet:debug
 
 # with compose.yaml
 docker compose --env-file .env.local up -d
