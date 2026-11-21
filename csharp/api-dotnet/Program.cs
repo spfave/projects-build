@@ -29,6 +29,7 @@ if (app.Environment.IsDevelopment())
 	app.MapApiDocumentation();
 }
 
+app.MapApiBaseRoutes();
 app.MapApiRoutes();
 
 // Run application

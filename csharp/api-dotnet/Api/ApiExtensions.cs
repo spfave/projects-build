@@ -123,10 +123,9 @@ internal static class ApiApplicationBuilderExtensions
 		);
 	}
 
-	internal static void MapApiRoutes(this WebApplication app)
+	internal static void MapApiBaseRoutes(this WebApplication app)
 	{
 		var apiRouter = app.MapGroup("/api");
-
 		app.MapFallback(
 			(HttpRequest request) =>
 				TypedResults.NotFound(
@@ -138,6 +137,11 @@ internal static class ApiApplicationBuilderExtensions
 				)
 		);
 		apiRouter.MapHealthChecks("/health-check");
+	}
+
+	internal static void MapApiRoutes(this WebApplication app)
+	{
+		var apiRouter = app.MapGroup("/api");
 		apiRouter.MapDemoRoutes();
 		apiRouter.MapProjectRoutes();
 	}
