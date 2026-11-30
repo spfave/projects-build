@@ -8,7 +8,7 @@ Primary: Build experience, develop methodologies, and form opinions on engineeri
 Secondary: Explore various languages, web technologies, and web development frameworks.  
 
 ### **Approach**
-Develop a web application utilizing a variety web technologies. By addressing the same problem with diverse tools and techniques, identify boundaries of application concerns suitable for abstraction into shared logic, preferred architectural design patterns for structuring code, and strategies for maintaining a largely independent codebase.
+Develop a simple CRUD enabled web application utilizing a variety of web technologies. By addressing the same problem with diverse tools and techniques, identify boundaries of application concerns suitable for abstraction into shared logic, preferred architectural design patterns for structuring code, and strategies for maintaining a largely independent codebase.
 
 Each app implementation relies on a minimal set of dependencies to focus development on using the core features provided by the languages, libraries, and frameworks, while minimizing decisions related to external dependencies. This approach emphasizes experimenting with these core elements as primitives to develop judgment on when abstracting functionality to an external dependency is pragmatic.
 

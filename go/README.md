@@ -3,12 +3,12 @@
 
 &nbsp;
 ## **Directory structure**
-- The `cmd` directory
-- The `internal` directory
-- The `pkg` directory
+- The `cmd` directory contains 
+- The `internal` directory contains 
+- The `pkg` directory contains 
 
 ### **Commands**
-- [API Go Std Lib](./cmd/api-go)
+- [API Go Standard Library](./cmd/api-go)
 <!-- -[MPA Go + HTMX](./cmd/web/) -->
 
 ### **Internal**
@@ -24,6 +24,7 @@
 &nbsp;
 ## **References**
 [Go Docs](https://go.dev/doc/)  
+[Go Docs: module layout](https://go.dev/doc/modules/layout)  
 [Go Blog: Error Handling and Go](https://go.dev/blog/error-handling-and-go)  
 [Go Blog: JSON and Go](https://go.dev/blog/json)  
 
