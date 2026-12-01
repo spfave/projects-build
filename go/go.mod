@@ -1,6 +1,6 @@
 module github.com/spfave/projects-build/go
 
-go 1.27
+go 1.27.3
 
 require (
 	github.com/jmoiron/sqlx v1.4.0
