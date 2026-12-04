@@ -10,7 +10,6 @@
 ### **Apps**
 - [API Json Server](./apps/api-json-server)
 - [API Node + Hono](./apps/api-hono)
-
 - [SPA Angular](./apps/spa-angular)
 - [SPA React](./apps/spa-react)
 <!-- - [SPA Qwik](./apps/spa-qwik) -->
@@ -20,8 +19,9 @@
 <!-- - [Fullstack Astro](./apps/fullstack-astro) -->
 <!-- - [Fullstack Next](./apps/fullstack-next) -->
 <!-- - [Fullstack React Router](./apps/fullstack-react-router) -->
-<!-- - [Fullstack SolidStart](./apps/fullstack-solidstart) -->
+<!-- - [Fullstack Solid](./apps/fullstack-solid) -->
 <!-- - [Fullstack SvelteKit](./apps/fullstack-sveltekit) -->
+<!-- - [Fullstack Tanstack](./apps/fullstack-tanstack) -->
 
 ### **Packages**
 - [Core](./packages/core)
