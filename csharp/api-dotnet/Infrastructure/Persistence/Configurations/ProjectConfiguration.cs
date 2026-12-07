@@ -8,17 +8,14 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 {
 	public void Configure(EntityTypeBuilder<Project> builder)
 	{
-		builder.ToTable(
-			"pb_projects",
-			(table) =>
-			{
-				table.HasCheckConstraint("chk_projects_name", $"LENGTH(name) > 1 AND LENGTH(name) <= 125");
-				table.HasCheckConstraint(
-					"chk_projects_status",
-					"status IN ('planning', 'building', 'complete')"
-				);
-			}
-		);
+		builder.ToTable("pb_projects", (table) =>
+		{
+			table.HasCheckConstraint("chk_projects_name", $"LENGTH(name) > 1 AND LENGTH(name) <= 125");
+			table.HasCheckConstraint(
+				"chk_projects_status",
+				"status IN ('planning', 'building', 'complete')"
+			);
+		});
 
 		builder.HasKey(p => p.Id);
 
@@ -31,11 +28,11 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 			.IsRequired()
 			.HasMaxLength(ProjectConstants.NameMaxLength);
 
-		builder.Property(p => p.Link).HasMaxLength(256);
+		builder.Property(p => p.Link).HasColumnName("link").HasMaxLength(256);
 
-		builder.Property(p => p.Description).HasMaxLength(-1);
+		builder.Property(p => p.Description).HasColumnName("description").HasMaxLength(-1);
 
-		builder.Property(p => p.Notes);
+		builder.Property(p => p.Notes).HasColumnName("notes");
 
 		builder
 			.Property(p => p.Status)
@@ -48,10 +45,10 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 			.HasMaxLength(10)
 			.HasDefaultValueSql("'planning'");
 
-		builder.Property(p => p.DateCompleted);
+		builder.Property(p => p.DateCompleted).HasColumnName("date_completed");
 
-		builder.Property(p => p.Rating);
+		builder.Property(p => p.Rating).HasColumnName("rating");
 
-		builder.Property(p => p.Recommend);
+		builder.Property(p => p.Recommend).HasColumnName("recommend");
 	}
 }
