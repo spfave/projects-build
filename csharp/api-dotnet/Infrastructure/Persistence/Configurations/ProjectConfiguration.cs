@@ -43,7 +43,11 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 			)
 			.IsRequired()
 			.HasMaxLength(10)
-			.HasDefaultValueSql("'planning'");
+			// Note: For exploration, consistent with other implementations
+			// - Default value is for raw SQL or table UI work only. All C# logic enforces providing status value
+			// - Specify sentinel value to resolve EF Core warning about SQL default matching enum CLR default.
+			.HasDefaultValueSql("'planning'")
+			.HasSentinel((ProjectStatus)(-1));
 
 		builder.Property(p => p.DateCompleted).HasColumnName("date_completed");
 
