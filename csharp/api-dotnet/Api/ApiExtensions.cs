@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.AspNetCore.Mvc;
-using ProjectsBuild.API.Application;
+using ProjectsBuild.Api.Application;
 using ProjectsBuild.Api.Routes;
 using Scalar.AspNetCore;
 
@@ -71,22 +71,19 @@ internal static class ApiServiceCollectionExtensions
 
 	internal static IServiceCollection AddApiDocumentation(this IServiceCollection services)
 	{
-		services.AddOpenApi(
-			"projects-build",
-			(options) =>
-			{
-				options.AddDocumentTransformer(
-					(document, context, ct) =>
-					{
-						document.Info.Title = "Projects.build | API-dotnet";
-						document.Info.Summary = "API to manage project builds";
-						document.Info.Description =
-							"JSON API to manage and track project builds. Built with C# and ASP.NET";
-						return Task.CompletedTask;
-					}
-				);
-			}
-		);
+		services.AddOpenApi("projects-build", (options) =>
+		{
+			options.AddDocumentTransformer(
+				(document, context, ct) =>
+				{
+					document.Info.Title = "Projects.build | API-dotnet";
+					document.Info.Summary = "API to manage project builds";
+					document.Info.Description =
+						"JSON API to manage and track project builds. Built with C# and ASP.NET";
+					return Task.CompletedTask;
+				}
+			);
+		});
 		return services;
 	}
 }
@@ -110,17 +107,14 @@ internal static class ApiApplicationBuilderExtensions
 
 	internal static IEndpointConventionBuilder MapApiDocumentation(this WebApplication app)
 	{
-		return app.MapScalarApiReference(
-			"/openapi/scalar/",
-			(options) =>
-			{
-				options
-					.WithTheme(ScalarTheme.Purple)
-					.WithClassicLayout()
-					.ShowOperationId()
-					.WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Fetch);
-			}
-		);
+		return app.MapScalarApiReference("/openapi/scalar/", (options) =>
+		{
+			options
+				.WithTheme(ScalarTheme.Purple)
+				.WithClassicLayout()
+				.ShowOperationId()
+				.WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Fetch);
+		});
 	}
 
 	internal static void MapApiBaseRoutes(this WebApplication app)

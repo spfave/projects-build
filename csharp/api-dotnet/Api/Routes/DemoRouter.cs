@@ -183,7 +183,7 @@ internal static class DemoRouter
 		);
 	}
 
-	private sealed record Todo(string Title, string Content, bool Completed, int Priority = 1);
+	internal sealed record Todo(string Title, string Content, bool Completed, int Priority = 1);
 
 	// Note: Target class/record MUST be public for validation attributes to trigger
 	public sealed record ValidTodo(

@@ -5,7 +5,7 @@ namespace ProjectsBuild.Core.Domain;
 // ----------------------------------------------------------------------------------- //
 // CLASS
 
-internal class TodoC
+internal sealed class TodoC
 {
 	public required int Id { get; init; } // `required` to enforce initialization of the property
 	public required string Title { get; set; } // C# strings are ref types, default value is null. So must be `required` or nullable? to avoid compiler warning
@@ -31,7 +31,12 @@ internal class TodoC
 /// Primary constructor: valid but must pass to property to initialize, otherwise compiler warning
 /// - for class, primary constructor parameters are available to the class body and initializers, but aren't automatically defined properties
 /// </summary>
-internal class TodoCP(int Id, string Title, string? Content = default, bool IsComplete = false)
+internal sealed class TodoCP(
+	int Id,
+	string Title,
+	string? Content = default,
+	bool IsComplete = false
+)
 {
 	public int Id { get; init; } = Id;
 	public string Title { get; set; } = Title;
@@ -42,15 +47,13 @@ internal class TodoCP(int Id, string Title, string? Content = default, bool IsCo
 /// <summary>
 /// Member initialization only
 /// </summary>
-internal class TodoCI
+internal sealed class TodoCI
 {
 	public required int Id { get; init; }
 	public required string Title { get; set; }
 	public string? Content { get; set; }
 	public bool IsComplete { get; set; }
 };
-
-internal class TodoCH() { };
 
 // ----------------------------------------------------------------------------------- //
 // RECORD / RECORD CLASS
@@ -61,7 +64,12 @@ internal class TodoCH() { };
 /// - does not support property initialization syntax
 /// - good for simple records where all members are positional and init-only
 /// </summary>
-internal record TodoRP(int Id, string Title, string? Content = default, bool IsComplete = false);
+internal sealed record TodoRP(
+	int Id,
+	string Title,
+	string? Content = default,
+	bool IsComplete = false
+);
 
 /// <summary>
 /// Member initialization syntax, equivalent to primary constructor syntax.
@@ -69,7 +77,7 @@ internal record TodoRP(int Id, string Title, string? Content = default, bool IsC
 /// - good for records needing non-positional members, custom init or access logic, optional members
 /// - does not support primary constructor syntax unless a constructor is explicitly defined
 /// </summary>
-internal record TodoRI
+internal sealed record TodoRI
 {
 	public required int Id { get; init; } // `required` to enforce initialization of the property
 	public required string Title { get; set; } // C# strings are ref types, default value is null. So must be `required` or nullable? to avoid compiler warning
@@ -80,7 +88,7 @@ internal record TodoRI
 /// <summary>
 /// Hybrid primary constructor and member initialization syntax
 /// </summary>
-internal record TodoRH(int Id, string Title)
+internal sealed record TodoRH(int Id, string Title)
 {
 	public string? Content { get; set; }
 	public bool IsComplete { get; set; }
@@ -92,7 +100,7 @@ internal record TodoRH(int Id, string Title)
 /// <summary>
 /// Hybrid with no primary constructor, but explicit constructors
 /// </summary>
-internal record TodoRHA
+internal sealed record TodoRHA
 {
 	public required int Id { get; init; }
 	public required string Title { get; set; }
