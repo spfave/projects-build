@@ -20,6 +20,7 @@ internal static class ApiServiceCollectionExtensions
 			options.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 			// Note: Global applied definition for enum int to JSON string serialization/deserialization. Flows through to OpenAPI docs
 			options.SerializerOptions.Converters.Add(
+				// Note: Enums are serialized/deserialized as numbers by default. `JsonStringEnumConverter`converts enums to/from strings
 				new JsonStringEnumConverter(
 					namingPolicy: JsonNamingPolicy.CamelCase,
 					allowIntegerValues: false

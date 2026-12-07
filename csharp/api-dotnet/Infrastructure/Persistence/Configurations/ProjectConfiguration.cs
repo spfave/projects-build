@@ -37,9 +37,10 @@ internal sealed class ProjectConfiguration : IEntityTypeConfiguration<Project>
 		builder
 			.Property(p => p.Status)
 			.HasColumnName("status")
+			// .HasConversion<string>() // Default string conversion matches enum value (PascalCase by enum convention)
 			.HasConversion(
 				status => status.ToString().ToLowerInvariant(),
-				status => Enum.Parse<ProjectStatus>(status, true)
+				value => Enum.Parse<ProjectStatus>(value, true)
 			)
 			.IsRequired()
 			.HasMaxLength(10)
