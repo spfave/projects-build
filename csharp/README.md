@@ -46,4 +46,5 @@ docker compose --env-file .env.local up -d
 [Code with Mukesh: ASP.NET + EF Core Web API](https://codewithmukesh.com/blog/aspnet-core-webapi-crud-with-entity-framework-core-full-course/)  
 
 [GitHub: .NET Web API Zero to Hero](https://github.com/codewithmukesh/dotnet-webapi-zero-to-hero-course)  
+[GitHub: Clean Arch vs Vertical Slice](https://github.com/m-jovanovic/ca-vs-vsa-agent-benchmark)  
 [GitHub: Structured Minimal API](https://github.com/jonowilliams26/StructuredMinimalApi/tree/master)  
