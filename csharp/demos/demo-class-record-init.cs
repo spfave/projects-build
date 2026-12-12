@@ -1,10 +1,15 @@
+#:sdk Microsoft.NET.Sdk
+
 using System.Diagnostics.CodeAnalysis;
 
-namespace ProjectsBuild.Core.Domain;
+TodoDemo.ClassDemo();
+TodoDemo.RecordDemo();
+TodoDemo.RecordStructDemo();
 
 // ----------------------------------------------------------------------------------- //
 // CLASS
 
+// Standard class definition
 internal sealed class TodoC
 {
 	public required int Id { get; init; } // `required` to enforce initialization of the property
@@ -134,12 +139,15 @@ internal readonly record struct TodoIdR(int Id); // `readonly` overrides default
 
 internal static class TodoDemo
 {
-	static void ClassDemo()
+	public static void ClassDemo()
 	{
-		//
+		// standard class definition
 		var todoC1 = new TodoC(1, "title C1");
 		// todoC1.Id = 10; // can't set, init only
 		todoC1.Title = "title change";
+		Console.WriteLine(
+			$"todoCP1: TodoC {{ Id = {todoC1.Id}, Title = {todoC1.Title}, Content = {todoC1.Content}, IsComplete = {todoC1.IsComplete} }}"
+		);
 		var todoC2 = new TodoC(2, "title C2", isComplete: true);
 		var todoC3 = new TodoC(3, "title PHA3") { Content = "content PHA3", IsComplete = true };
 		var todoC4 = new TodoC { Id = 4, Title = "title PHA4" };
@@ -161,13 +169,14 @@ internal static class TodoDemo
 		// var todoCI2 = new TodoCI(Id = 2, Title = "title RI2"); // invalid: no constructor defined for TodoCI
 	}
 
-	static void RecordDemo()
+	public static void RecordDemo()
 	{
 		// primary constructor
 		var todoRP1 = new TodoRP(1, "title RP1", "content RP1");
 		// todoRP1.Id = 10; // can't set, all properties init only
 		// todoRP1.Title = "title change";
 		// todoRP1.IsComplete = true;
+		Console.WriteLine($"todoRP1: {todoRP1}");
 		var todoRP2 = new TodoRP(2, "title RP2");
 		var todoRP3 = new TodoRP(3, "title RP3", IsComplete: true);
 		// var todoRPi = new TodoRP{Id = 4, Title = "title RP4", Content = "content RP4"}; // invalid, requires primary construction parameters provided
@@ -196,10 +205,11 @@ internal static class TodoDemo
 		var todoRHA4 = new TodoRHA { Id = 4, Title = "title PHA4" };
 	}
 
-	static void RecordStructDemo()
+	public static void RecordStructDemo()
 	{
 		var todoId1 = new TodoId(1);
 		todoId1.Id = 2;
+		Console.WriteLine($"todoId1: {todoId1}");
 
 		var todoIdR1 = new TodoIdR(1);
 		// todoIdR1.Id = 2; // error, immutable readonly record struct
