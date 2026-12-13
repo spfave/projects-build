@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 
 var t1 = new Todo { Title = "Test1", Description = "d1" };
-Demo.Validate(t1);
+Demo.ValidateTodo(t1);
 
 var t2 = new Todo
 {
@@ -13,7 +13,7 @@ var t2 = new Todo
 	Description = "d",
 	Priority = 5,
 };
-Demo.Validate(t2);
+Demo.ValidateTodo(t2);
 
 // ----------------------------------------------------------------------------------- //
 // Types
@@ -44,7 +44,7 @@ internal sealed record Todo
 
 internal static class Demo
 {
-	internal static void Validate(Todo todo)
+	internal static void ValidateTodo(Todo todo)
 	{
 		var validationErrors = new List<ValidationResult>();
 #pragma warning disable IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
