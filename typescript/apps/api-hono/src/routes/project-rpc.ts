@@ -3,6 +3,7 @@ import { hc } from "hono/client";
 import { validator } from "hono/validator";
 
 import {
+	type Project,
 	transformProject,
 	validateProject,
 	validateProjectId,
@@ -11,6 +12,8 @@ import * as db from "@projectsbuild/db-drizzle/stores/project.ts";
 import { HttpStatus } from "@projectsbuild/library/constants";
 import { jSend } from "@projectsbuild/library/utils";
 import { defaultRouter } from "#lib/init.ts";
+
+type RecordForm = Record<string, FormDataEntryValue>;
 
 // Validators
 const validateParamProjectId = validator("param", (params, ctx) => {
@@ -26,7 +29,9 @@ const validateParamProjectId = validator("param", (params, ctx) => {
 });
 
 const validateJsonProject = validator("json", async (_json, ctx) => {
-	const json = await ctx.req.json(); // _json function parameter value not coming through with fetch
+	// Note:	_json function parameter value not coming through with client fetch
+	// 		without type definition type is `unknown`, can cause issues when passed as input
+	const json = await ctx.req.json<RecordForm>();
 	// console.info(`_json: `, _json); // LOG
 	// console.info(`json: `, json); // LOG
 	const validation = validateProject(json);
@@ -40,7 +45,7 @@ const validateJsonProject = validator("json", async (_json, ctx) => {
 			HttpStatus.UNPROCESSABLE_ENTITY.code
 		);
 
-	const validProject = transformProject(json);
+	const validProject = transformProject(json as Project);
 	return validProject;
 });
 
@@ -116,7 +121,7 @@ export const projectRouter = defaultRouter()
 	// Note: for demo only, lacks input validation to test DB constraints (DB error, internal server error)
 	.post("/error", async (ctx) => {
 		console.warn(`PROJECTS POST ERROR`); // LOG_WARN
-		const payload = await ctx.req.json();
+		const payload = await ctx.req.json<Project>();
 		console.info(`payload: `, payload); // LOG
 		const [project] = await db.insertProject(payload); // will error for an invalid project input payload
 
