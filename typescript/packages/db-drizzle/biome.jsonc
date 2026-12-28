@@ -8,15 +8,12 @@
 			"drizzle": "recommended"
 		},
 		"rules": {
-			"nursery": {
-				"noDrizzleUpdateWithoutWhere": {
-					"level": "warn",
-					"options": { "drizzleObjectName": ["db"] }
-				},
+			"suspicious": {
 				"noDrizzleDeleteWithoutWhere": {
 					"level": "error",
 					"options": { "drizzleObjectName": ["db"] }
-				}
+				},
+				"noDrizzleUpdateWithoutWhere": "error" // Note: does not trigger lint rule without specifying `drizzleObjectName`
 			}
 		}
 	}
