@@ -11,6 +11,6 @@
 		"noEmit": true
 	},
 	"files": ["../../env.d.ts", "drizzle.config.ts"],
-	"include": ["src"],
-	"exclude": ["**/migrations", "**/seed", "query.ts"]
+	"include": ["src", "scripts"],
+	"exclude": ["**/migrations"]
 }

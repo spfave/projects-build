@@ -9,6 +9,7 @@ if (process.env.DB_SEEDING !== "true")
 
 async function resetDBTables() {
 	for (const table of [schema.projects, schema.audit]) {
+		// biome-ignore lint/suspicious/noDrizzleDeleteWithoutWhere: Delete all rows for DB table seed reset
 		await db.delete(table);
 		// await _resetTable(db, table);
 	}
