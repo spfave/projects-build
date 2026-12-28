@@ -14,9 +14,7 @@ type JSendError<TData> = {
 	code?: number;
 };
 export type JSend<TData extends RecordStr> =
-	| JSendSuccess<TData>
-	| JSendFail<TData>
-	| JSendError<TData>;
+	JSendSuccess<TData> | JSendFail<TData> | JSendError<TData>;
 
 // Use function overloads to narrow return type to specific JSend type
 export function jSend<TData>(opts: JSendSuccess<TData>): JSendSuccess<TData>;
