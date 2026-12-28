@@ -28,12 +28,12 @@
 	"dependencies": {
 		"@libsql/client": "^0.18.0",
 		"@projectsbuild/core": "workspace:*",
-		"drizzle-orm": "^0.45.2"
+		"drizzle-orm": "^0.45.4"
 	},
 	"devDependencies": {
-		"@dotenvx/dotenvx": "^2.26.1",
+		"@dotenvx/dotenvx": "^2.38.2",
 		"@projectsbuild/config-typescript": "workspace:*",
 		"@types/node": "catalog:",
-		"drizzle-kit": "^0.31.10"
+		"drizzle-kit": "^0.31.11"
 	}
 }
