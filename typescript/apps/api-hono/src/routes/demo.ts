@@ -40,10 +40,12 @@ router.use(
 	"/auth-bearer",
 	bearerAuth({
 		token: process.env.AUTH_TOKEN,
-		invalidTokenMessage: (_ctx) => {
-			throw new HTTPException(401, {
-				message: "Not Authenticated - Invalid Bearer Token",
-			});
+		invalidToken: {
+			message: (_ctx) => {
+				throw new HTTPException(401, {
+					message: "Not Authenticated - Invalid Bearer Token err",
+				});
+			},
 		},
 	})
 );

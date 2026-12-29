@@ -15,6 +15,7 @@
 		// "experimentalDecorators": true,
 		"module": "preserve",
 		"allowImportingTsExtensions": true,
+		"rewriteRelativeImportExtensions": true,
 		"rootDir": "./src",
 
 		"importHelpers": true,

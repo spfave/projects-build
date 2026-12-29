@@ -21,12 +21,10 @@ interface ErrorBoundaryPropsWithComponent extends ErrorBoundaryBaseProps {
 	FallbackComponent: React.ComponentType<ErrorBoundaryFallbackComponentProps>;
 }
 type ErrorBoundaryProps =
-	| ErrorBoundaryPropsWithFallback
-	| ErrorBoundaryPropsWithComponent;
+	ErrorBoundaryPropsWithFallback | ErrorBoundaryPropsWithComponent;
 
 type ErrorBoundaryState =
-	| { didCatch: true; error: unknown }
-	| { didCatch: false; error: null };
+	{ didCatch: true; error: unknown } | { didCatch: false; error: null };
 const errorBoundaryInitialState: ErrorBoundaryState = { didCatch: false, error: null };
 
 /**

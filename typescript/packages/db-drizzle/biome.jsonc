@@ -5,12 +5,16 @@
 	"files": { "includes": ["!!**/migrations"] },
 	"linter": {
 		"domains": {
-			"drizzle": "all"
+			"drizzle": "recommended"
+		},
+		"rules": {
+			"suspicious": {
+				"noDrizzleDeleteWithoutWhere": {
+					"level": "error",
+					"options": { "drizzleObjectName": ["db"] }
+				},
+				"noDrizzleUpdateWithoutWhere": "error" // Note: does not trigger lint rule without specifying `drizzleObjectName`
+			}
 		}
-		// "rules": {
-		// 	"nursery": {
-		// 		"noDrizzleUpdateWithoutWhere": "error"
-		// 	}
-		// }
 	}
 }

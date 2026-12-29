@@ -42,6 +42,8 @@ type (
 // CONSTANTS
 const (
 	ProjectIDLength                     = 8
+	ProjectNameMinLength                = 2
+	ProjectNameMaxLength                = 125
 	ProjectStatusPlanning ProjectStatus = "planning"
 	ProjectStatusBuilding ProjectStatus = "building"
 	ProjectStatusComplete ProjectStatus = "complete"

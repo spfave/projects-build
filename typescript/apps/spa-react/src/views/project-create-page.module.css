@@ -58,6 +58,11 @@
 			width: 100%;
 		}
 
+		textarea {
+			min-height: 3.5rem;
+			max-height: 10.5rem;
+		}
+
 		input:not([type="radio"]),
 		select,
 		textarea {
@@ -101,11 +106,6 @@
 				border-radius: 50%;
 				translate: -50% -50%;
 			}
-		}
-
-		textarea {
-			min-height: 3.5rem;
-			max-height: 10.5rem;
 		}
 
 		fieldset {
