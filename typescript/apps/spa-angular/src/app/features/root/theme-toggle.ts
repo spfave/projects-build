@@ -39,7 +39,7 @@ const keyTheme = "theme";
 	`,
 	styles: `
 		:host {
-			display: contents
+			display: contents;
 		}
 
 		button {
