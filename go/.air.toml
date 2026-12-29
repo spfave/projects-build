@@ -3,6 +3,7 @@
 root = "."                             # Working directory: . or absolute path, note directories following must be under root
 tmp_dir = "tmp"
 testdata_dir = "testdata"
+# env_files = [""]
 
 [build]
   # cmd = "go build -o ./tmp/api-go ./cmd/api-go/main.go"    # Just plain old shell command. You could use `make` as well
@@ -11,15 +12,16 @@ testdata_dir = "testdata"
   pre_cmd = []                         # Array of commands to run before each build
   post_cmd = []                        # Array of commands to run after ^C
   # bin = "./bin/api-go"                 # Binary file yields from `cmd`
-  bin = "./bin/api-go-debug"           # Binary file yields from `cmd`
+  # bin = "./bin/api-go-debug"           # Binary file yields from `cmd`
+  entrypoint = "./bin/api-go-debug"
   full_bin = "dlv exec ./bin/api-go-debug --listen=127.0.0.1:9253 --headless=true --api-version=2 --accept-multiclient --continue --log -- "    # Customize binary, can setup environment variables when run your app
   args_bin = []                        # Add additional arguments when running binary (bin/full_bin). Will run './tmp/main hello world'
+  include_ext = ["go", "html", "tpl", "tmpl"]    # Watch these filename extensions
   include_dir = ["cmd", "internal", "pkg"]    # Watch these directories if you specified
+  exclude_dir = ["assets", "bin", "tmp", "vendor", "testdata"]    # Ignore these filename extensions or directories.
   include_file = []                    # Watch these files
   exclude_file = []                    # Exclude files
-  exclude_dir = ["assets", "bin", "tmp", "vendor", "testdata"]    # Ignore these filename extensions or directories.
   exclude_regex = ["_test.go"]         # Exclude specific regular expressions
-  include_ext = ["go", "html", "tpl", "tmpl"]    # Watch these filename extensions
   exclude_unchanged = true             # Exclude unchanged files
   follow_symlink = false               # Follow symlink for directories
   log = "build-errors.log"             # Log file in tmp_dir

@@ -58,7 +58,9 @@ run = "go mod tidy -v -x"
 [tasks.new-deps]
 description = "Check for available dependency updates"
 run = '''
+{% raw %}
 go list -u -f '{{if (and (not (or .Main .Indirect)) .Update)}}{{.Path}}: {{.Version}} -> {{.Update.Version}}{{end}}' -m all
+{% endraw %}
 '''
 
 [tasks.update-deps]
