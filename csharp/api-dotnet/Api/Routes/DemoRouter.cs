@@ -108,7 +108,7 @@ internal static class DemoRouter
 			NotFound<MessageResponse>,
 			InternalServerError<MessageResponse>
 		>
-	// > Status(HttpContext context) // note: need to cast method to (Delegate) type in .Map
+	// > Status(HttpContext context) // Note: need to cast method to (Delegate) type in .Map
 	// > Status(HttpRequest request)
 	> Status([FromRoute] int code)
 	{

@@ -77,7 +77,7 @@ internal sealed record TodoRP(
 );
 
 /// <summary>
-/// Member initialization syntax, equivalent to primary constructor syntax.
+/// Member initialization syntax, equivalent to primary constructor syntax
 /// - uses explicit defined properties
 /// - good for records needing non-positional members, custom init or access logic, optional members
 /// - does not support primary constructor syntax unless a constructor is explicitly defined

@@ -12,7 +12,7 @@ public sealed class ProjectsBuildDbContext(DbContextOptions<ProjectsBuildDbConte
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
 	{
-		// modelBuilder.HasDefaultSchema("pb"); // note: SQLite does not support schemas
+		// modelBuilder.HasDefaultSchema("pb"); // Note: SQLite does not support schemas
 		modelBuilder.ApplyConfigurationsFromAssembly(typeof(ProjectsBuildDbContext).Assembly);
 		base.OnModelCreating(modelBuilder);
 	}
