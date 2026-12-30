@@ -3,7 +3,10 @@ using ProjectsBuild.Core.Persistence;
 
 namespace ProjectsBuild.Core.Projects;
 
-public sealed record DeleteProjectRequest(string Id);
+public sealed record DeleteProjectRequest
+{
+	public required string Id { get; init; }
+}
 
 // public sealed record DeleteProjectResponse { };
 

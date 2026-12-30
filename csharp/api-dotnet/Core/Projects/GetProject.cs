@@ -4,7 +4,10 @@ using ProjectsBuild.Core.Persistence;
 
 namespace ProjectsBuild.Core.Projects;
 
-public sealed record GetProjectRequest(string Id);
+public sealed record GetProjectRequest
+{
+	public required string Id { get; init; }
+}
 
 public sealed record GetProjectResponse
 {
@@ -16,7 +19,7 @@ public sealed record GetProjectResponse
 	public required ProjectStatus Status { get; init; }
 	public DateOnly? DateCompleted { get; init; }
 	public int? Rating { get; init; }
-	public bool? Recommended { get; init; }
+	public bool? Recommend { get; init; }
 };
 
 public static class GetProjectById
@@ -40,7 +43,7 @@ public static class GetProjectById
 				Status = p.Status,
 				DateCompleted = p.DateCompleted,
 				Rating = p.Rating,
-				Recommended = p.Recommend,
+				Recommend = p.Recommend,
 			})
 			.SingleOrDefaultAsync(cancellationToken);
 
