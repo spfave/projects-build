@@ -187,7 +187,7 @@ export class ProjectLoadingPage implements OnInit {
 	// 	() => `${this.urlApi}/${this.projIdParam()}?d=hrs`
 	// );
 	protected readonly projHRs = httpResource<Project>(() => ({
-		url: `${this.urlApi}/${this.projIdParam()}`, // note: api error (status 4xx/5xx) provided through .error() result
+		url: `${this.urlApi}/${this.projIdParam()}`, // Note: api error (status 4xx/5xx) provided through .error() result
 		params: { d: "hrs" },
 	}));
 	protected readonly projHRErr = computed(() => {

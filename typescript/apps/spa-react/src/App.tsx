@@ -40,7 +40,7 @@ const router = createBrowserRouter(
 						{
 							path: ":id",
 							element: <ProjectPage />,
-							ErrorBoundary: ProjectErrorBoundary, // note: will catch render and in-transition thrown errors, but not async thrown errors outside a transition
+							ErrorBoundary: ProjectErrorBoundary, // Note: will catch render and in-transition thrown errors, but not async thrown errors outside a transition
 						},
 						{
 							path: ":id/edit",

@@ -27,7 +27,7 @@ export default function ProjectPage() {
 		startTransition(async () => {
 			if (!params.id) return;
 
-			await client.deleteProject(params.id); // note: errors thrown in transitions are caught by error boundary
+			await client.deleteProject(params.id); // Note: errors thrown in transitions are caught by error boundary
 			fetchProjects();
 			navigate("/projects");
 		});
@@ -122,7 +122,7 @@ function ProjectErrorFallback(props: ProjectErrorFallbackProps) {
 	return (
 		<GeneralErrorFallback
 			error={props.error}
-			// note: for custom http response status code error ui
+			// Note: for custom http response status code error ui
 			httpResponseErrorHandlers={{
 				404: ({ params }) => (
 					<div className={styles.error}>
@@ -143,9 +143,9 @@ function ProjectErrorFallback(props: ProjectErrorFallbackProps) {
 				// 	</div>
 				// ),
 			}}
-			// note: to override default http response error ui
+			// Note: to override default http response error ui
 			defaultHttpResponseErrorHandler={() => <p>Project request failed</p>}
-			// note: for custom unexpected error ui
+			// Note: for custom unexpected error ui
 			unexpectedErrorHandler={<p>Oh-no an error occurred, sorry</p>}
 			// else uses DefaultHttpResponseErrorFallback or DefaultErrorFallback
 		/>

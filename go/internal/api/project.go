@@ -57,7 +57,7 @@ func getAllProjects(w http.ResponseWriter, r *http.Request) {
 	// pHttp.RespondJson(w, http.StatusOK, pHttp.JSendSuccess(pHttp.Envelope{"projects": projects}), nil)
 }
 
-// note: variant returning error, handled by pHttp.RouteHandler attached .ServeHTTP method
+// Note: variant returning error, handled by pHttp.RouteHandler attached .ServeHTTP method
 func getAllProjectsError(w http.ResponseWriter, r *http.Request) *pHttp.HttpError {
 	projects, err := projectMem.GetAll()
 

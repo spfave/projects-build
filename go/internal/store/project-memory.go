@@ -33,7 +33,7 @@ var (
 	// projectMap = make(map[core.ProjectID]core.Project, 10)
 )
 
-// note: working with global ProjectMemStr struct variable
+// Note: working with global ProjectMemStr struct variable
 func (str *ProjectMemoryStore) GetAll() (*[]core.Project, error) {
 	// return nil, fmt.Errorf("projectMemoryStore.GetAll() error")
 
@@ -44,7 +44,7 @@ func (str *ProjectMemoryStore) GetAll() (*[]core.Project, error) {
 	return &projects, nil
 }
 
-// note: working with package "global" projectStore map variable
+// Note: working with package "global" projectStore map variable
 // func GetAll() (*[]core.Project, error) {
 // 	fmt.Printf("projectMap: %+v\n", projectMap) // LOG
 // 	projects := make([]core.Project, 0, len(projectMap))

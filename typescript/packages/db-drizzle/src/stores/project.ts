@@ -40,7 +40,7 @@ export async function insertProject(project: ProjectInsert) {
 		.values(project)
 		.returning()
 		.catch((err) => {
-			// note: catches db constraint errors
+			// Note: catches db constraint errors
 			console.info(`error: DB insert project: `, err);
 			throw err;
 		});
