@@ -21,7 +21,7 @@ public static class GetProjects
 	)
 	{
 		var projects = await dbContext
-			.Projects.AsNoTracking()
+			.Projects //.AsNoTracking()
 			// .Select(p => new GetProjectsResponse(p.Id, p.Name))
 			.Select(p => new GetProjectsResponse { Id = p.Id, Name = p.Name })
 			.ToListAsync(cancellationToken);
