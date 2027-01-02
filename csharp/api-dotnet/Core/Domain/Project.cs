@@ -1,7 +1,5 @@
 // global using ProjectId = string; // Note: Works but overrides to much
 
-using System.Text.Json.Serialization;
-
 namespace ProjectsBuild.Core.Domain;
 
 public static class ProjectConstants
@@ -11,7 +9,7 @@ public static class ProjectConstants
 	public const int NameMaxLength = 125;
 	public static readonly IReadOnlyList<string> Statuses = ["planning", "building", "complete"];
 
-	private static readonly Dictionary<string, string> ProjectStatusDict = Statuses.ToDictionary(
+	private static readonly Dictionary<string, string> StatusDict = Statuses.ToDictionary(
 		ps => ps.ToUpperInvariant(),
 		ps => ps
 	);
@@ -19,8 +17,8 @@ public static class ProjectConstants
 	private static void Explore()
 	{
 		var bc = Statuses.Contains("");
-		var bd = ProjectStatusDict.TryGetValue("PLANNING", out var psD_); // no intellisense on keys
-		var psD = ProjectStatusDict["PLANNING"]; // no intellisense on keys
+		var bd = StatusDict.TryGetValue("PLANNING", out var psD_); // no intellisense on keys
+		var psD = StatusDict["PLANNING"]; // no intellisense on keys
 		var psE = ProjectStatus.Building.ToString();
 		// var psC = ProjectStatusT.Building;
 	}
@@ -40,6 +38,9 @@ public enum ProjectStatus
 	Complete,
 }
 
+// ----------------------------------------------------------------------------------- //
+// Project "ANEMIC" data model
+
 public sealed class Project
 {
 	// public required ProjectId Id { get; init; }
@@ -53,10 +54,51 @@ public sealed class Project
 	public int? Rating { get; set; }
 	public bool? Recommend { get; set; }
 }
-// private Project() { }
-// public static Project Create() { }
 
-// public static class ProjectValidate
+// ----------------------------------------------------------------------------------- //
+// Project DOMAIN model
+
+// public sealed class ProjectDomain
+// {
+// 	public required ProjectId Id { get; init; }
+// 	public required string Name { get; private set; }
+// 	public string? Link { get; private set; }
+// 	public string? Description { get; private set; }
+// 	public string? Notes { get; private set; }
+// 	public ProjectStatus Status { get; private set; }
+// 	public DateOnly? DateCompleted { get; private set; }
+// 	public int? Rating { get; private set; }
+// 	public bool? Recommend { get; private set; }
+
+// 	private Project() { }
+
+// 	public static Project Create(
+// 		string name,
+// 		string? link,
+// 		string? description,
+// 		string? notes,
+// 		ProjectStatus status,
+// 		DateOnly? dateCompleted,
+// 		int? rating,
+// 		bool? recommend
+// 	)
+// 	{
+// 		return new Project
+// 		{
+// 			Id = Guid.NewGuid().ToString("N").Substring(0, ProjectConstants.IdLength),
+// 			Name = name,
+// 			Status = status,
+// 			Link = link,
+// 			Description = description,
+// 			Notes = notes,
+// 			DateCompleted = dateCompleted,
+// 			Rating = rating,
+// 			Recommend = recommend,
+// 		};
+// 	}
+// }
+
+// public static class ProjectValidator
 // {
 // 	public static void ValidateId() { }
 // 	public static void ValidateProject() { }
