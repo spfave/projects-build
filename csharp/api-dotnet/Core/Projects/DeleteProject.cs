@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using ProjectsBuild.Core.Persistence;
 
 namespace ProjectsBuild.Core.Projects;

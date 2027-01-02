@@ -9,17 +9,9 @@ public sealed record GetProjectRequest
 	public required string Id { get; init; }
 }
 
-public sealed record GetProjectResponse
+public sealed record GetProjectResponse : ProjectBase
 {
 	public required string Id { get; init; }
-	public required string Name { get; init; }
-	public string? Link { get; init; }
-	public string? Description { get; init; }
-	public string? Notes { get; init; }
-	public required ProjectStatus Status { get; init; }
-	public DateOnly? DateCompleted { get; init; }
-	public int? Rating { get; init; }
-	public bool? Recommend { get; init; }
 };
 
 public static class GetProjectById
